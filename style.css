@@ -1,0 +1,272 @@
+:root {
+    color-scheme: dark;
+    --page: #09090b;
+    --panel: #101013;
+    --line: #29292e;
+    --text: #eeeeef;
+    --muted: #9a9aa3;
+    --mint: #28e6aa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 28px 16px;
+    background: var(--page);
+    color: var(--text);
+    font:
+        15px/1.4 system-ui,
+        sans-serif;
+}
+
+main {
+    width: min(100%, 456px);
+}
+
+header,
+.brand,
+.scores,
+.toolbar,
+.tools {
+    display: flex;
+    align-items: center;
+}
+
+header,
+.toolbar {
+    justify-content: space-between;
+}
+
+header {
+    padding: 0 5px 22px;
+}
+
+.brand {
+    gap: 12px;
+}
+
+.badge {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    color: #dcfff4;
+    background: linear-gradient(140deg, #18ba87, #087752);
+    box-shadow:
+        inset 0 1px 0 #ffffff35,
+        0 0 18px #00d99620;
+}
+
+svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+h1 {
+    margin: 0;
+    font-size: 15px;
+    letter-spacing: 0.06em;
+}
+
+.version,
+.hint {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.scores {
+    gap: 20px;
+    text-align: right;
+}
+
+.label {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 0.14em;
+}
+
+.value {
+    display: block;
+    font-size: 22px;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+#best {
+    color: var(--mint);
+}
+
+.board {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1;
+    border: 2px solid #252529;
+    border-radius: 11px;
+    background: #0b0b0d;
+    box-shadow:
+        0 0 0 3px #ffffff04,
+        0 0 15px #ffffff08,
+        0 14px 36px #0005;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    padding: 16px;
+    text-align: center;
+    background: #08080b99;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.overlay h2 {
+    margin: 0;
+    font-size: clamp(24px, 6vw, 32px);
+}
+
+.overlay p {
+    margin: 6px 0 20px;
+    color: #b6b6bf;
+}
+
+button {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+button:hover:not(:disabled) {
+    border-color: #53766b;
+}
+
+button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--mint);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.primary {
+    min-width: 140px;
+    background: var(--mint);
+    border-color: transparent;
+    color: #042519;
+    font-weight: 750;
+    box-shadow: 0 0 22px #28e6aa26;
+}
+
+.toolbar {
+    margin-top: 21px;
+    padding-top: 15px;
+    border-top: 1px solid #202024;
+}
+
+.tools {
+    gap: 4px;
+}
+
+.quiet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 44px;
+    background: transparent;
+    border-color: transparent;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.quiet:hover:not(:disabled) {
+    color: var(--text);
+    background: var(--panel);
+}
+
+#speedName {
+    color: var(--text);
+}
+
+.hint {
+    text-align: center;
+    margin: 18px 0 0;
+}
+
+kbd {
+    padding: 2px 5px;
+    background: #202024;
+    border-radius: 4px;
+}
+
+.pad {
+    display: none;
+    grid-template-columns: repeat(3, 54px);
+    gap: 6px;
+    justify-content: center;
+    margin-top: 16px;
+}
+
+.pad button {
+    height: 48px;
+    font-size: 21px;
+    user-select: none;
+}
+
+[data-dir="up"] {
+    grid-column: 2;
+}
+
+[data-dir="left"] {
+    grid-column: 1;
+}
+
+@media (any-pointer: coarse),
+(max-width: 600px) {
+    body {
+        padding-block: 18px;
+    }
+
+    .pad {
+        display: grid;
+    }
+
+    .hint {
+        display: none;
+    }
+}

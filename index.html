@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#09090b" />
+    <title>Snake OS v2.0</title>
+
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <span class="badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M7.5 6h9c2.6 0 3.4 2.2 4 5l.8 4.5c.6 3.6-1.6 4.9-4 2.6L15 16H9l-2.3 2.1c-2.4 2.3-4.6 1-4-2.6l.8-4.5c.6-2.8 1.4-5 4-5Z"
+              />
+              <path d="M8 9v5m-2.5-2.5h5m5-.5h.1m2 2h.1" />
+            </svg>
+          </span>
+          <div>
+            <h1>SNAKE</h1>
+            <span class="version">OS v2.0</span>
+          </div>
+        </div>
+
+        <div class="scores">
+          <div>
+            <span class="label">SCORE</span
+            ><span class="value" id="score">0</span>
+          </div>
+          <div>
+            <span class="label">BEST</span
+            ><span class="value" id="best">0</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="board" aria-label="Snake game board">
+        <canvas
+          id="canvas"
+          width="600"
+          height="600"
+          aria-label="Snake playfield"
+        ></canvas>
+        <div class="overlay" id="overlay">
+          <div aria-live="polite">
+            <h2 id="title">Ready to play?</h2>
+            <p id="message">Collect the red dots. Avoid the walls.</p>
+          </div>
+          <button class="primary" id="action">Start Game</button>
+        </div>
+      </section>
+
+      <div class="toolbar">
+        <button class="quiet" id="speed" title="Change speed">
+          <span aria-hidden="true">ϟ</span> Speed:
+          <span id="speedName">Normal</span>
+        </button>
+        <div class="tools">
+          <button
+            class="quiet"
+            id="restart"
+            title="Restart Game"
+            aria-label="Restart Game"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" />
+            </svg>
+          </button>
+          <button
+            class="quiet"
+            id="pause"
+            aria-label="Pause game"
+            title="Pause game"
+            disabled
+          >
+            <span id="pauseIcon" aria-hidden="true">Ⅱ</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pad" role="group" aria-label="Directional controls">
+        <button data-dir="up" aria-label="Move up">↑</button>
+        <button data-dir="left" aria-label="Move left">←</button>
+        <button data-dir="down" aria-label="Move down">↓</button>
+        <button data-dir="right" aria-label="Move right">→</button>
+      </div>
+
+      <p class="hint">Arrow keys or WASD to move · <kbd>Space</kbd> to pause</p>
+    </main>
+
+    
+    <script src="script.js"></script>
+  </body>
+</html>
